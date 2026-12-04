@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="th" data-type="product" data-radius="soft" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TRAP: ทุ่นดักขยะลอยน้ำสำหรับคลองในไทย</title>
+<meta name="description" content="ทำไมพลาสติกจำนวนมากจึงไหลลงคลองในประเทศไทย ใครเป็นผู้จ่ายค่าเก็บ และ TRAP ของทีม Triotech ยกขยะขึ้นจากน้ำได้อย่างไร">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TRAP: ทุ่นดักขยะลอยน้ำสำหรับคลองในไทย">
+<meta property="og:description" content="ขยะในคลองมาจากไหน ใครเป็นผู้จ่าย และ TRAP เก็บขยะอย่างไร">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="index.html">
+<link rel="alternate" hreflang="th" href="th.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0c0c0d">
+<!-- <link rel="canonical" href="https://[the team's domain]/"> -->
+<link rel="preload" href="assets/fonts/IBMPlexSans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/moments/pinned-chapters/moment.css">
+<!-- palette from the team's Canva deck: black ground, white to grey type -->
+<style>
+:root {
+  --p-bg: #0c0c0d; --p-surface: #161618; --p-ink: #ececea; --p-muted: #a3a3a0;
+  --p-accent: #ececea; --p-accent-ink: #0c0c0d; --p-action: #ececea; --p-action-ink: #0c0c0d;
+  --p-inv-bg: #ececea; --p-inv-surface: #dadad8; --p-inv-ink: #0c0c0d; --p-inv-muted: #565656;
+  --p-inv-accent: #0c0c0d; --p-inv-accent-ink: #ececea; --p-inv-action: #0c0c0d; --p-inv-action-ink: #ececea;
+  --font-display: "IBM Plex Sans", "IBM Plex Sans Thai", system-ui, sans-serif;
+  --font-text: "IBM Plex Sans", "IBM Plex Sans Thai", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.025em;
+  --display-tracking-xl: -0.035em;
+  --ly-scale: 0.98;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/pinned-chapters/moment.js">
+<style>
+  /* the deck's title look: Montserrat 800 in wide capitals, white fading to grey (the team's own design) */
+  .deck-title { font-family: "Montserrat", var(--font-display); font-weight: 800; text-transform: uppercase; letter-spacing: .12em; line-height: 1.08;
+    background: linear-gradient(180deg, #f2f2f0 0%, #bdbdbb 55%, #6e6e6c 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero--photo h1.deck-title { font-size: clamp(40px, 4.4vw, 64px); }
+  .close__word.deck-word { font-family: "Montserrat", var(--font-display); font-weight: 800; letter-spacing: .14em; color: var(--ink); line-height: 1; padding-top: .08em; }
+  /* the close and the footer share one screen only when they fit: on a short screen (a laptop, a tablet in
+     landscape) the close keeps its own height and the footer grows, so the TRAP word never lies over the links */
+  @media (min-width: 1280px) {
+    main > .section:not(.hero) { height: auto; min-height: calc(var(--h, 1) * 100vh); min-height: calc(var(--h, 1) * 100svh); display: flex; flex-direction: column; }
+    main > .section:not(.hero) > .wrap { flex: 1 0 auto; height: auto; }
+  }
+  @media (min-width: 640px) {
+    footer.closing { height: auto; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+    footer.closing > .wrap { flex: 1 0 auto; height: auto; grid-template-rows: 1fr auto; }
+    footer.closing .closing__cta { min-height: auto; }
+  }
+  [lang="th"] { font-family: "IBM Plex Sans Thai", var(--font-text); letter-spacing: 0; text-transform: none; }
+  sup { font-size: 13px; color: var(--muted); padding-left: 2px; line-height: 0; }
+  /* a footnote is a link to its source: the hit area is padded out to 24px without moving the line */
+  sup .fn { color: inherit; text-decoration: none; padding: 6px 8px; margin: 0 -5px; border-radius: 4px; }
+  sup .fn:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+  sup .fn:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+  .sources li { scroll-margin-top: 96px; border-radius: 6px; transition: background-color 600ms ease; }
+  .sources li:target { background: color-mix(in oklab, var(--ink) 12%, transparent); }
+  .sources li:target a { color: var(--ink); }
+  .footer__lede { line-height: 1.35; }
+  #how .mo-pc__step .mo-pc__legend { font-size: var(--t-small); color: var(--muted); margin-top: var(--s-2); }
+  .lang-link { font-weight: 500; }
+  @media (max-width: 1023px) { .nav:not(.is-open) .nav__actions > .lang-link { display: inline-flex; padding-inline: 12px; } }
+  .close__word.deck-word.deck-title { color: transparent; }
+  /* a narrow phone: a cost row puts its figure under its name, so a long value never wraps into a column of words */
+  @media (max-width: 479px) { #cost .rows > li { grid-template-columns: minmax(0, 1fr); } #cost .rows__value { grid-column: 1; grid-row: auto; text-align: left; max-width: none; } }
+  /* the static steps: the drawing spans the heading, the text and the labels */
+  @media (min-width: 640px) { #how:not(.is-live) .mo-pc__step .mo-pc__visual { grid-row: 1 / span 3; } }
+  .nav__link[aria-current="location"]::after { content: ""; position: absolute; left: var(--s-3); right: var(--s-3); bottom: -2px; height: 2px; border-radius: 2px; background: currentColor; }
+  /* the build status: three plain rows, what works and what does not yet */
+  .status { margin-top: var(--s-6); }
+  .status h3 { font: 500 var(--t-small)/1.4 var(--font-text); color: var(--muted); margin: 0 0 var(--s-3); }
+  /* the clean-up photograph: the two workers stand top right */
+  #cost .split-photo .frame__img { object-position: 85% 0%; }
+  /* the drawings are shown whole, never cropped */
+  #how[data-moment="pinned-chapters"] .mo-pc__visual > img { object-fit: contain; background: #fff; }
+  .ph { margin: 0; border-radius: var(--r-lg); overflow: hidden; }
+  .ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  /* four photographs in a 2x2 beside the rows (a strip of four on the tablet) */
+  .quad { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); }
+  .quad .ph { aspect-ratio: 3 / 2; margin: 0; }
+  @media (min-width: 1024px) and (max-width: 1279px) { .quad .ph { aspect-ratio: 16 / 10; } }
+  @media (min-width: 640px) and (max-width: 1023px) { .quad { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: var(--s-6); } .quad .ph { aspect-ratio: 1 / 1; } }
+  @media (max-width: 639px) { .quad { margin-top: var(--s-5); } }
+  /* the pair: two 4:3 photographs on span-6, tops level */
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); margin-top: var(--s-6); }
+  .pair .ph { aspect-ratio: 16 / 9; }
+  .split-photo { margin: 0; height: min(620px, calc(100svh - 280px)); }
+  @media (max-width: 1023px) { .split-photo { height: auto; aspect-ratio: 2 / 1; margin-top: var(--s-6); } }
+  @media (min-width: 640px) and (max-width: 1023px) { .pair .ph { aspect-ratio: 4 / 5; } #how .mo-pc__visual img { height: 180px; width: auto; max-width: 100%; } }
+  @media (max-width: 639px) {
+    .hero--photo h1.deck-title { font-size: 34px; letter-spacing: .08em; }
+    .split-photo { aspect-ratio: 21 / 9; }
+    #build .rows > li { padding-block: 12px; }
+    .pair { margin-top: var(--s-5); }
+    .pair .ph { aspect-ratio: 9 / 16; }
+  }
+  .mo-pc__visual img { object-fit: contain; background: #fff; }
+  .sources { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 14px; }
+  .sources a { color: var(--muted); }
+  @media (max-width: 639px) {
+    footer.closing .closing__links .footer__col { grid-column: 1 / -1; }
+    .sources { gap: 0; }
+    .sources a { display: block; padding-block: 11px; }
+    /* a phone section is as tall as its content: no blank band under a photograph */
+    main > .section:not(.hero, #how), footer.closing { min-height: 0; }
+  }
+  
+  /* Thai: the deck look in IBM Plex Sans Thai Bold (Montserrat has no Thai letters), looser leading */
+  html[lang="th"] body { line-height: 1.7; }
+  html[lang="th"] :is(h1, h2, h3) { line-height: 1.4; letter-spacing: 0; }
+  html[lang="th"] .deck-title { font-family: "IBM Plex Sans Thai", var(--font-text); font-weight: 700; letter-spacing: 0; text-transform: none; line-height: 1.35; }
+  html[lang="th"] .close__word.deck-word { font-family: "Montserrat", var(--font-display); font-weight: 800; letter-spacing: .14em; line-height: 1; }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">ข้ามไปยังเนื้อหา</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>TRAP</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#where">ที่มา</a></div>
+      <div class="nav__item"><a class="nav__link" href="#cost">ค่าใช้จ่าย</a></div>
+      <div class="nav__item"><a class="nav__link" href="#how">หลักการทำงาน</a></div>
+      <div class="nav__item"><a class="nav__link" href="#build">การสร้าง</a></div>
+      <div class="nav__item"><a class="nav__link" href="#sources">แหล่งข้อมูล</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--secondary lang-link" href="index.html" hreflang="en" lang="en">EN</a>
+      <a class="btn btn--primary" href="#how">ดูว่า TRAP ทำงานอย่างไร</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="เมนู">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--photo" data-enter data-calm="left" aria-labelledby="hero-h">
+    <img srcset="img/duck-trash-w400.jpg 400w, img/duck-trash-w800.jpg 800w, img/duck-trash-w1200.jpg 1200w, img/duck-trash.jpg 1920w" sizes="(max-width: 639px) 180vw, 100vw" width="1920" height="1079" class="hero__bg" src="img/duck-trash.jpg" alt="ขวดและแก้วพลาสติกลอยอยู่ริมกำแพงคลอง ขณะที่เป็ดหากินอยู่ในน้ำ" style="--ly-pos: 30% 50%; --ly-pos-phone: 70% 50%" fetchpriority="high" data-source="client" data-subject="plastic trash in a canal">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__text">
+        <h1 id="hero-h" class="deck-title">ใครจ่ายค่าขยะของเรา?</h1>
+        <p class="hero__lead">TRAP คือทุ่นดักขยะลอยน้ำสำหรับคลอง สร้างโดยทีม Triotech กรุงเทพฯ ใช้เงินจัดการขยะราว 7 พันล้านบาทต่อปี แต่เก็บค่าธรรมเนียมได้เพียงราว 500 ล้านบาท<sup><a class="fn" href="#s5" aria-label="แหล่งข้อมูล 5">5</a></sup></p>
+        <div class="btn-row"><a class="btn btn--primary" href="#how">ดูว่า TRAP ทำงานอย่างไร<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#cost">ดูค่าใช้จ่าย</a></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="where" aria-labelledby="where-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="where-h">ขยะในคลองมาจากไหน <span class="muted">เกือบทั้งหมดเริ่มต้นบนบก</span></h2>
+        <p class="measure where-lead">กรุงเทพฯ มีคลองยาว 2,600 กม.<sup><a class="fn" href="#s10" aria-label="แหล่งข้อมูล 10">10</a></sup> และแม่น้ำเจ้าพระยาพาพลาสติกราว 4,000 ตันลงสู่ทะเลทุกปี<sup><a class="fn" href="#s9" aria-label="แหล่งข้อมูล 9">9</a></sup></p>
+      </div>
+      <div class="grid grid--top">
+        <ul class="rows span-6">
+          <li><span class="rows__name">จากถนน ผ่านท่อระบายน้ำ</span><p>ฝนและลมพัดถุง หลอด และแก้วออกจากถังขยะ ลงสู่ท่อระบายน้ำที่ไหลลงคลอง<sup><a class="fn" href="#s1" aria-label="แหล่งข้อมูล 1">1</a></sup></p></li>
+          <li><span class="rows__name">ทิ้งลงคลองโดยตรง</span><p>บ้านเรือนและร้านค้าที่สร้างริมน้ำทิ้งขยะลงน้ำโดยตรง<sup><a class="fn" href="#s1" aria-label="แหล่งข้อมูล 1">1</a></sup></p></li>
+          <li><span class="rows__name">พลาสติกที่ไม่มีใครจัดการ</span><p>ปี 2567 ประเทศไทยมีขยะพลาสติกแบบใช้ครั้งเดียว 2.88 ล้านตัน<sup><a class="fn" href="#s2" aria-label="แหล่งข้อมูล 2">2</a></sup> และมีพลาสติกราว 428,000 ตันต่อปีที่ไม่ได้รับการจัดการ<sup><a class="fn" href="#s3" aria-label="แหล่งข้อมูล 3">3</a></sup></p></li>
+        </ul>
+        <div class="quad span-6 start-7">
+          <figure class="ph"><img srcset="img/under-house-w400.jpg 400w, img/under-house-w800.jpg 800w, img/under-house-w1200.jpg 1200w, img/under-house.jpg 1600w" sizes="(max-width: 639px) 50vw, (max-width: 1023px) 25vw, 302px" width="1600" height="1200" src="img/under-house.jpg" alt="ขยะพลาสติกติดอยู่ใต้บ้านไม้ที่สร้างคร่อมคลอง" loading="lazy" data-source="client" data-subject="trash under a canal house"></figure>
+          <figure class="ph"><img srcset="img/canal-homes-w400.jpg 400w, img/canal-homes-w800.jpg 800w, img/canal-homes-w1200.jpg 1200w, img/canal-homes.jpg 1600w" sizes="(max-width: 639px) 50vw, (max-width: 1023px) 25vw, 302px" width="1600" height="1285" src="img/canal-homes.jpg" alt="ขวดและถุงพลาสติกลอยเป็นแพอยู่หน้าบ้านใต้ถุนสูง" loading="lazy" data-source="client" data-subject="trash beside canal homes"></figure>
+          <figure class="ph"><img srcset="img/river-float-w400.jpg 400w, img/river-float-w800.jpg 800w, img/river-float.jpg 1021w" sizes="(max-width: 639px) 50vw, (max-width: 1023px) 25vw, 302px" width="1021" height="765" src="img/river-float.jpg" alt="กล่องโฟม กระป๋อง และถุงลอยกระจายบนแม่น้ำสีน้ำตาล มีเรือบรรทุกอยู่ด้านหลัง" loading="lazy" data-source="client" data-subject="floating trash on a river"></figure>
+          <figure class="ph"><img srcset="img/canal-barrier-w400.jpg 400w, img/canal-barrier-w800.jpg 800w, img/canal-barrier.jpg 996w" sizes="(max-width: 639px) 50vw, (max-width: 1023px) 25vw, 302px" width="996" height="800" src="img/canal-barrier.jpg" alt="ถุงและกล่องโฟมกองติดแนวกั้นไม้ไผ่ มีผู้คนยืนดูจากทางเดินริมคลอง" loading="lazy" data-source="client" data-subject="trash at a canal barrier"></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="cost" aria-labelledby="cost-h">
+    <div class="wrap grid grid--top">
+      <div class="span-6">
+        <div class="section-head">
+          <h2 id="cost-h">กรุงเทพฯ จ่ายค่าจัดการขยะ <span data-m-count="1400">7</span> พันล้านบาทต่อปี <span class="muted">ค่าธรรมเนียมครอบคลุมเพียงราว <span data-m-count="1400">7</span>%</span><sup><a class="fn" href="#s5" aria-label="แหล่งข้อมูล 5">5</a></sup></h2>
+        </div>
+        <ul class="rows">
+          <li><span class="rows__name">ค่าธรรมเนียมที่เก็บจากครัวเรือน</span><span class="rows__value"><span data-m-count="1400">500</span> ล้านบาทต่อปี<sup><a class="fn" href="#s5" aria-label="แหล่งข้อมูล 5">5</a></sup></span></li>
+          <li><span class="rows__name">ค่าธรรมเนียมตั้งแต่ ต.ค. 2568</span><span class="rows__value"><span data-m-count="1000">60</span> บาทต่อเดือน หรือ <span data-m-count="1000">20</span> บาทหากคัดแยกขยะ<sup><a class="fn" href="#s6" aria-label="แหล่งข้อมูล 6">6</a></sup></span></li>
+          <li><span class="rows__name">ขยะที่สถานีสูบน้ำ</span><span class="rows__value">ราว <span data-m-count="1200">20</span> ตันต่อวัน<sup><a class="fn" href="#s4" aria-label="แหล่งข้อมูล 4">4</a></sup></span></li>
+          <li><span class="rows__name">ขยะที่เก็บขึ้นจากคลองในกรุงเทพฯ</span><span class="rows__value"><span data-m-count="1800">387,261</span> ตันในห้าปี<sup><a class="fn" href="#s7" aria-label="แหล่งข้อมูล 7">7</a></sup></span></li>
+        </ul>
+        <p class="t-small muted cost-note">ส่วนที่เหลือมาจากงบประมาณของเมือง<sup><a class="fn" href="#s5" aria-label="แหล่งข้อมูล 5">5</a></sup> ขยะที่อุดตันท่อระบายน้ำและสถานีสูบน้ำทำให้ถนนน้ำท่วมเร็วขึ้นเมื่อฝนตก<sup><a class="fn" href="#s4" aria-label="แหล่งข้อมูล 4">4</a></sup></p>
+      </div>
+      <figure class="frame frame--photo split-photo span-6 start-7"><img srcset="img/cleanup-crew-w400.jpg 400w, img/cleanup-crew-w800.jpg 800w, img/cleanup-crew.jpg 1126w" sizes="(max-width: 1023px) 100vw, 900px" width="1126" height="804" class="frame__img" src="img/cleanup-crew.jpg" alt="เจ้าหน้าที่สองคนในชุดสีเขียวใช้ไม้ยาวเก็บขยะจากคลอง ยืนบนแนวทุ่นไม้ไผ่" loading="lazy" data-source="client" data-subject="canal clean-up crew"></figure>
+    </div>
+  </section>
+
+  <section class="section" id="micro" aria-labelledby="micro-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="micro-h">พลาสติกในน้ำแตกตัวเป็นไมโครพลาสติก <span class="muted">ชิ้นที่เล็กกว่า 5 มม. ลอดผ่านตาข่ายได้</span></h2>
+        <p class="measure">งานวิจัยของมหาวิทยาลัยรามคำแหงพบไมโครพลาสติก 370 ชิ้นต่อลูกบาศก์เมตรในคลองแสนแสบ ส่วนใหญ่เป็นฟิล์มบางและเส้นใยจากพอลิโพรพิลีนและพอลิเอทิลีน ซึ่งเป็นพลาสติกที่ใช้ทำถุงและบรรจุภัณฑ์<sup><a class="fn" href="#s8" aria-label="แหล่งข้อมูล 8">8</a></sup></p>
+      </div>
+      <div class="pair">
+        <figure class="ph"><img srcset="img/shore-bottle-w400.jpg 400w, img/shore-bottle-w800.jpg 800w, img/shore-bottle.jpg 1184w" sizes="(max-width: 639px) 120vw, (max-width: 1279px) 50vw, 628px" width="1184" height="789" src="img/shore-bottle.jpg" alt="ขวดพลาสติกและเศษพลาสติกแตกอยู่ในโคลนริมน้ำ" loading="lazy" data-source="client" data-subject="plastic breaking up on a bank"></figure>
+        <figure class="ph"><img srcset="img/mist-bottles-w400.jpg 400w, img/mist-bottles-w800.jpg 800w, img/mist-bottles.jpg 1076w" sizes="(max-width: 639px) 120vw, (max-width: 1279px) 50vw, 628px" width="1076" height="806" src="img/mist-bottles.jpg" alt="ขวดพลาสติกเก่าติดอยู่ในพงหญ้าริมแม่น้ำที่มีหมอก" loading="lazy" data-source="client" data-subject="bottles caught in reeds"></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- pinned-chapters: three steps, each with the team's own drawing -->
+  <section class="section" id="how" style="--h: 2; --hm: 2" data-moment="pinned-chapters" aria-labelledby="how-h">
+    <div class="wrap mo-pc__grid">
+      <div class="mo-pc__text">
+        <h2 id="how-h">TRAP เก็บขยะอย่างไร</h2>
+        <ol class="mo-pc__steps">
+          <li class="mo-pc__step">
+            <h3>แผงกั้นนำขยะเข้าสู่ตรงกลาง</h3>
+            <p>ทุ่นลอยสี่ตัวรองรับโครง แผงกั้นสองแผ่นที่ตั้งเฉียงด้านหน้านำขยะที่ลอยมากับกระแสน้ำเข้าสู่ช่องกลาง</p>
+            <p class="mo-pc__legend">ป้ายในภาพวาด: โซลาร์เซลล์ กล่องพลาสติกกันน้ำ ถังลอยน้ำ ท่อ PVC และตาข่าย</p>
+            <figure class="mo-pc__visual"><img srcset="img/sketch-trap-w400.jpg 400w, img/sketch-trap-w800.jpg 800w, img/sketch-trap-w1200.jpg 1200w, img/sketch-trap.jpg 1472w" sizes="(max-width: 1023px) 100vw, 628px" width="1472" height="1056" loading="lazy" src="img/sketch-trap.jpg" alt="ภาพวาดดินสอของ TRAP: ทุ่นลอยสี่ตัว แผงกั้นตั้งเฉียง สายพานตาข่ายระหว่างท่อ PVC และหลังคาโซลาร์เซลล์" data-source="client" data-subject="TRAP design drawing"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>สายพานตาข่ายยกขยะขึ้นจากน้ำ</h3>
+            <p>มอเตอร์หมุนลูกกลิ้ง สายพานตาข่ายจึงเลื่อนขึ้นจากน้ำพร้อมถุงและขวดที่ติดมา</p>
+            <p class="mo-pc__legend">ป้ายในภาพวาด: ที่ครอบมอเตอร์ และใบพัด</p>
+            <figure class="mo-pc__visual"><img srcset="img/sketch-roller-w400.jpg 400w, img/sketch-roller-w800.jpg 800w, img/sketch-roller-w1200.jpg 1200w, img/sketch-roller.jpg 1472w" sizes="(max-width: 1023px) 100vw, 628px" width="1472" height="1056" loading="lazy" src="img/sketch-roller.jpg" alt="ภาพวาดดินสอของลูกกลิ้งสายพาน พร้อมใบพัดและที่ยึดมอเตอร์" data-source="client" data-subject="TRAP belt roller drawing"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>กล่องปิดสนิทเก็บขยะไว้</h3>
+            <p>ฝาบานพับดันขยะที่เก็บได้ลงในกล่องกันน้ำใต้หลังคาโซลาร์เซลล์ อุปกรณ์อิเล็กทรอนิกส์อยู่บนชั้นแยกต่างหาก</p>
+            <p class="mo-pc__legend">ป้ายในภาพวาด: ฝาเพื่อดันขยะออก และตู้คอนโทรล</p>
+            <figure class="mo-pc__visual"><img srcset="img/sketch-control-w400.jpg 400w, img/sketch-control-w800.jpg 800w, img/sketch-control-w1200.jpg 1200w, img/sketch-control.jpg 1472w" sizes="(max-width: 1023px) 100vw, 628px" width="1472" height="1056" loading="lazy" src="img/sketch-control.jpg" alt="ภาพวาดดินสอของฝาบานพับและกล่องควบคุม ซึ่งมี ESP32, Pi, แบตเตอรี่ 24 V, เบรกเกอร์, ตัวควบคุมการชาร์จ, ไดรเวอร์ และมอเตอร์" data-source="client" data-subject="TRAP lid and control box drawing"></figure>
+          </li>
+        </ol>
+      </div>
+      <div class="mo-pc__visuals frame"></div>
+    </div>
+  </section>
+
+  <section class="section" id="build" aria-labelledby="build-h">
+    <div class="wrap grid grid--top">
+      <div class="span-6">
+        <div class="section-head">
+          <h2 id="build-h">กล่องควบคุมที่ขับเคลื่อนสายพานเก็บขยะ</h2>
+        </div>
+        <ul class="rows rows--spec">
+          <li><span class="rows__name">ตัวควบคุม</span><span class="rows__value">ESP32, Raspberry Pi</span></li>
+          <li><span class="rows__name">แบตเตอรี่</span><span class="rows__value">24 V</span></li>
+          <li><span class="rows__name">การชาร์จ</span><span class="rows__value">โซลาร์เซลล์และตัวควบคุมการชาร์จ</span></li>
+          <li><span class="rows__name">ระบบขับสายพาน</span><span class="rows__value">มอเตอร์ DC พร้อมไดรเวอร์</span></li>
+          <li><span class="rows__name">การป้องกัน</span><span class="rows__value">เบรกเกอร์</span></li>
+        </ul>
+        <div class="status">
+          <h3>สถานะต้นแบบ</h3>
+          <ul class="rows rows--spec">
+            <li><span class="rows__name">ใช้งานได้ในการทดสอบ</span><span class="rows__value">สายพานเก็บถุงและขวดได้</span></li>
+            <li><span class="rows__name">พลังงานที่ใช้ทดสอบ</span><span class="rows__value">โซลาร์เซลล์ขนาดเล็กสี่แผ่น</span></li>
+            <li><span class="rows__name">ยังไม่ได้สร้าง</span><span class="rows__value">ตัวกรองละเอียดสำหรับไมโครพลาสติก</span></li>
+          </ul>
+        </div>
+      </div>
+      <figure class="frame frame--photo split-photo span-6 start-7"><img srcset="img/solar-cells-w400.jpg 400w, img/solar-cells-w800.jpg 800w, img/solar-cells-w1200.jpg 1200w, img/solar-cells.jpg 1600w" sizes="(max-width: 1023px) 100vw, 900px" width="1600" height="1022" class="frame__img" src="img/solar-cells.jpg" alt="โซลาร์เซลล์ขนาดเล็กสี่แผ่นพร้อมสายไฟสีแดงและดำวางบนโต๊ะ" loading="lazy" data-source="client" data-subject="TRAP test solar cells"></figure>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">ทุกตัวเลขในหน้านี้มีแหล่งที่มา</h2><p class="t-lead">โครงการนวัตกรรมของโรงเรียน โดยทีม Triotech</p></div>
+        <a class="btn btn--primary" href="#sources">ตรวจสอบแหล่งข้อมูล<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <p class="close__word deck-word deck-title" lang="en" aria-hidden="true">TRAP</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>TRAP</a>
+          <p class="footer__lede">ทุ่นดักขยะในคลอง โดยทีม Triotech</p>
+        </div>
+        <div class="span-6 start-7 footer__col" id="sources">
+          <h3>แหล่งข้อมูล</h3>
+          <ol class="sources">
+            <li id="s1"><a href="https://www.onep.go.th/?p=1787">1. สผ. (ONEP): ที่มาของขยะในคลอง</a></li>
+            <li id="s2"><a href="https://www.thansettakij.com/columnist/exclusive-area/629182">2. ฐานเศรษฐกิจ: ตัวเลขขยะของกรมควบคุมมลพิษ ปี 2567</a></li>
+            <li id="s3"><a href="https://www.worldbank.org/en/country/thailand/publication/plastic-waste-material-flow-analysis-for-thailand">3. ธนาคารโลก: ขยะพลาสติกในประเทศไทย</a></li>
+            <li id="s4"><a href="https://www.thestandard.co/bangkok-latphrao-waste-management/">4. The Standard: ขยะที่สถานีสูบน้ำ</a></li>
+            <li id="s5"><a href="https://www.khaosodenglish.com/news/bangkok/2025/04/12/bangkok-unveils-new-waste-policy-sort-your-trash-save-your-cash/">5. Khaosod English: ค่าจัดการขยะและค่าธรรมเนียม</a></li>
+            <li id="s6"><a href="https://www.nationthailand.com/thailand/bangkok/40048746">6. Nation Thailand: ค่าธรรมเนียมตั้งแต่ ต.ค. 2568</a></li>
+            <li id="s7"><a href="https://www.thaipost.net/main/detail/52962">7. ไทยโพสต์: ขยะในคลองตลอดห้าปี</a></li>
+            <li id="s8"><a href="https://journals.ut.ac.ir/article_88316.html">8. Eamrat และคณะ 2565: ไมโครพลาสติกในคลองแสนแสบ</a></li>
+            <li id="s9"><a href="https://coconuts.co/bangkok/features/plastic-river-follow-the-waste-choking-bangkoks-chao-phraya">9. Coconuts: พลาสติกในแม่น้ำเจ้าพระยา</a></li>
+            <li id="s10"><a href="https://www.onep.go.th/?p=9708">10. สผ. (ONEP): คลองในกรุงเทพฯ ยาว 2,600 กม.</a></li>
+          </ol>
+        </div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Triotech</span>
+        <span class="credits">ภาพวาดโดยทีม Triotech ภาพถ่ายจากสไลด์นำเสนอของทีม อยู่ระหว่างระบุที่มา</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+
+<script>addEventListener('load', () => {
+  const n = document.querySelector('.nav'); if (!n || n.dataset.ready) return;
+  const t = n.querySelector('.nav__toggle');
+  t?.addEventListener('click', () => { const o = !n.classList.contains('is-open'); n.classList.toggle('is-open', o); t.setAttribute('aria-expanded', String(o)); });
+  n.addEventListener('click', e => { if (e.target.closest('a[href]')) { n.classList.remove('is-open'); t?.setAttribute('aria-expanded', 'false'); } });
+});</script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+</body>
+</html>

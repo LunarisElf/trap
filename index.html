@@ -10,20 +10,19 @@
 <meta property="og:description" content="Where canal trash comes from, who pays for it, and how TRAP collects it.">
 <meta property="og:image" content="share.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="index.html">
+<link rel="alternate" hreflang="th" href="th.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0c0c0d">
 <!-- <link rel="canonical" href="https://[the team's domain]/"> -->
-<meta name="site-kind" content="tech">
-<meta name="page-type" content="product">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Sans+Thai:wght@400&family=Montserrat:wght@800&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/IBMPlexSans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/system.css">
 <link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
 <link rel="stylesheet" href="assets/layout/layout.css">
 <link rel="stylesheet" href="assets/moments/pinned-chapters/moment.css">
-<!-- palette from the team's Canva deck (black ground, white to grey type) via start.mjs brand; fonts self-hosted -->
+<!-- palette from the team's Canva deck: black ground, white to grey type -->
 <style>
 :root {
   --p-bg: #0c0c0d; --p-surface: #161618; --p-ink: #ececea; --p-muted: #a3a3a0;
@@ -62,7 +61,31 @@
     footer.closing .closing__cta { min-height: auto; }
   }
   [lang="th"] { font-family: "IBM Plex Sans Thai", var(--font-text); letter-spacing: 0; text-transform: none; }
-  sup { font-size: 13px; color: var(--muted); padding-left: 2px; }
+  sup { font-size: 13px; color: var(--muted); padding-left: 2px; line-height: 0; }
+  /* a footnote is a link to its source: the hit area is padded out to 24px without moving the line */
+  sup .fn { color: inherit; text-decoration: none; padding: 6px 8px; margin: 0 -5px; border-radius: 4px; }
+  sup .fn:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+  sup .fn:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+  .sources li { scroll-margin-top: 96px; border-radius: 6px; transition: background-color 600ms ease; }
+  .sources li:target { background: color-mix(in oklab, var(--ink) 12%, transparent); }
+  .sources li:target a { color: var(--ink); }
+  .footer__lede { line-height: 1.35; }
+  #how .mo-pc__step .mo-pc__legend { font-size: var(--t-small); color: var(--muted); margin-top: var(--s-2); }
+  .lang-link { font-weight: 500; }
+  @media (max-width: 1023px) { .nav:not(.is-open) .nav__actions > .lang-link { display: inline-flex; padding-inline: 12px; } }
+  .close__word.deck-word.deck-title { color: transparent; }
+  /* a narrow phone: a cost row puts its figure under its name, so a long value never wraps into a column of words */
+  @media (max-width: 479px) { #cost .rows > li { grid-template-columns: minmax(0, 1fr); } #cost .rows__value { grid-column: 1; grid-row: auto; text-align: left; max-width: none; } }
+  /* the static steps: the drawing spans the heading, the text and the labels */
+  @media (min-width: 640px) { #how:not(.is-live) .mo-pc__step .mo-pc__visual { grid-row: 1 / span 3; } }
+  .nav__link[aria-current="location"]::after { content: ""; position: absolute; left: var(--s-3); right: var(--s-3); bottom: -2px; height: 2px; border-radius: 2px; background: currentColor; }
+  /* the build status: three plain rows, what works and what does not yet */
+  .status { margin-top: var(--s-6); }
+  .status h3 { font: 500 var(--t-small)/1.4 var(--font-text); color: var(--muted); margin: 0 0 var(--s-3); }
+  /* the clean-up photograph: the two workers stand top right */
+  #cost .split-photo .frame__img { object-position: 85% 0%; }
+  /* the drawings are shown whole, never cropped */
+  #how[data-moment="pinned-chapters"] .mo-pc__visual > img { object-fit: contain; background: #fff; }
   .ph { margin: 0; border-radius: var(--r-lg); overflow: hidden; }
   .ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
   /* four photographs in a 2x2 beside the rows (a strip of four on the tablet) */
@@ -70,7 +93,7 @@
   .quad .ph { aspect-ratio: 3 / 2; margin: 0; }
   @media (min-width: 1024px) and (max-width: 1279px) { .quad .ph { aspect-ratio: 16 / 10; } }
   @media (min-width: 640px) and (max-width: 1023px) { .quad { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: var(--s-6); } .quad .ph { aspect-ratio: 1 / 1; } }
-  @media (max-width: 639px) { .quad { margin-top: var(--s-5); } .quad .ph:nth-child(n+3) { display: none; } .where-lead { display: none; } }
+  @media (max-width: 639px) { .quad { margin-top: var(--s-5); } }
   /* the pair: two 4:3 photographs on span-6, tops level */
   .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); margin-top: var(--s-6); }
   .pair .ph { aspect-ratio: 16 / 9; }
@@ -80,7 +103,6 @@
   @media (max-width: 639px) {
     .hero--photo h1.deck-title { font-size: 34px; letter-spacing: .08em; }
     .split-photo { aspect-ratio: 21 / 9; }
-    #cost .cost-note { display: none; }
     #build .rows > li { padding-block: 12px; }
     .pair { margin-top: var(--s-5); }
     .pair .ph { aspect-ratio: 9 / 16; }
@@ -88,49 +110,30 @@
   .mo-pc__visual img { object-fit: contain; background: #fff; }
   .sources { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 14px; }
   .sources a { color: var(--muted); }
+  @media (max-width: 639px) {
+    footer.closing .closing__links .footer__col { grid-column: 1 / -1; }
+    .sources { gap: 0; }
+    .sources a { display: block; padding-block: 11px; }
+    /* a phone section is as tall as its content: no blank band under a photograph */
+    main > .section:not(.hero, #how), footer.closing { min-height: 0; }
+  }
   
 </style>
 </head>
 <body>
-<!-- type: product (hardware), site-kind tech
-     deal: hero photo (data-box none, tone dark), nav nav-mega, close close-word, footer footer-columns,
-     rhythm dark-band (#cost on the inverse ground), buttons solid, mark arc, grounds none
-     palette and type: the team's Canva deck (start.mjs brand); title face Montserrat 800 from the deck
-     moments: pinned-chapters in #how; effect: none -->
 <header class="nav">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Skip to content</a>
     <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>TRAP</a>
     <nav class="nav__links" aria-label="Main">
-      <div class="nav__item"><a class="nav__link" href="#where">Sources</a></div>
+      <div class="nav__item"><a class="nav__link" href="#where">Origins</a></div>
       <div class="nav__item"><a class="nav__link" href="#cost">Cost</a></div>
-      <div class="nav__item"><a class="nav__link" href="#micro">Microplastics</a></div>
-      <div class="nav__item">
-        <a class="nav__link" href="#how">Design <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <div class="nav__menu">
-          <div class="wrap grid">
-            <div class="menu-col span-3">
-              <p class="t-label">How it works</p>
-              <a href="#how">Guide boards<span>Funnel floating trash inward</span></a>
-              <a href="#how">Mesh belt<span>Lifts the catch out</span></a>
-              <a href="#how">Storage box<span>Holds it until emptied</span></a>
-            </div>
-            <div class="menu-col span-3">
-              <p class="t-label">Inside</p>
-              <a href="#build">Control box<span>ESP32, driver and battery</span></a>
-              <a href="#build">Solar cells<span>Charge the battery</span></a>
-            </div>
-            <a class="menu-card span-3 start-10" href="#how">
-              <div class="panel"><img srcset="img/sketch-trap-w400.jpg 400w, img/sketch-trap-w800.jpg 800w, img/sketch-trap-w1200.jpg 1200w, img/sketch-trap.jpg 1472w" sizes="(max-width: 1023px) 100vw, 628px" width="1472" height="1056" class="frame__img" src="img/sketch-trap.jpg" alt="Pencil drawing of TRAP: four floats, a mesh belt between two pipes and a solar roof" loading="lazy" data-source="client" data-subject="TRAP design drawing"></div>
-              <span class="t-card">The design drawing</span>
-              <span class="t-small muted">Floats, belt and solar roof</span>
-            </a>
-          </div>
-        </div>
-      </div>
+      <div class="nav__item"><a class="nav__link" href="#how">How it works</a></div>
       <div class="nav__item"><a class="nav__link" href="#build">Build</a></div>
+      <div class="nav__item"><a class="nav__link" href="#sources">Sources</a></div>
     </nav>
     <div class="nav__actions">
+      <a class="btn btn--secondary lang-link" href="th.html" hreflang="th" lang="th">ไทย</a>
       <a class="btn btn--primary" href="#how">See how TRAP works</a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
@@ -145,7 +148,7 @@
     <div class="wrap"><div class="hero-text">
       <div class="hero__text">
         <h1 id="hero-h" class="deck-title">Who pays for our trash?</h1>
-        <p class="hero__lead">TRAP is a floating trash catcher for canals, built by team Triotech. Bangkok spends about 7 billion baht a year on waste and collects about 500 million baht in fees.<sup>5</sup></p>
+        <p class="hero__lead">TRAP is a floating trash catcher for canals, built by team Triotech. Bangkok spends about 7 billion baht a year on waste and collects about 500 million baht in fees.<sup><a class="fn" href="#s5" aria-label="Source 5">5</a></sup></p>
         <div class="btn-row"><a class="btn btn--primary" href="#how">See how TRAP works<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#cost">See the cost</a></div>
       </div>
     </div></div>
@@ -155,13 +158,13 @@
     <div class="wrap">
       <div class="section-head">
         <h2 id="where-h">Where canal trash comes from. <span class="muted">Almost all of it starts on land.</span></h2>
-        <p class="measure where-lead">Bangkok has <span data-m-count="1400">2,600</span> km of canals,<sup>10</sup> and the Chao Phraya carries about <span data-m-count="1600">4,000</span> tonnes of plastic to the sea each year.<sup>9</sup></p>
+        <p class="measure where-lead">Bangkok has 2,600 km of canals,<sup><a class="fn" href="#s10" aria-label="Source 10">10</a></sup> and the Chao Phraya carries about 4,000 tonnes of plastic to the sea each year.<sup><a class="fn" href="#s9" aria-label="Source 9">9</a></sup></p>
       </div>
       <div class="grid grid--top">
         <ul class="rows span-6">
-          <li><span class="rows__name">Off the street, through the drains</span><p>Rain and wind carry bags, straws and cups out of bins and into storm drains that empty into the canals.<sup>1</sup></p></li>
-          <li><span class="rows__name">Straight into the <span lang="th">คลอง</span></span><p>Homes and shops built over the water drop waste in directly.<sup>1</sup></p></li>
-          <li><span class="rows__name">Plastic nobody manages</span><p>Thailand made <span data-m-count="1400">2.88</span> million tonnes of single-use plastic waste in 2024,<sup>2</sup> and about <span data-m-count="1600">428,000</span> tonnes of plastic a year goes unmanaged.<sup>3</sup></p></li>
+          <li><span class="rows__name">Off the street, through the drains</span><p>Rain and wind carry bags, straws and cups out of bins and into storm drains that empty into the canals.<sup><a class="fn" href="#s1" aria-label="Source 1">1</a></sup></p></li>
+          <li><span class="rows__name">Straight into the <span lang="th">คลอง</span></span><p>Homes and shops built over the water drop waste in directly.<sup><a class="fn" href="#s1" aria-label="Source 1">1</a></sup></p></li>
+          <li><span class="rows__name">Plastic nobody manages</span><p>Thailand made 2.88 million tonnes of single-use plastic waste in 2024,<sup><a class="fn" href="#s2" aria-label="Source 2">2</a></sup> and about 428,000 tonnes of plastic a year goes unmanaged.<sup><a class="fn" href="#s3" aria-label="Source 3">3</a></sup></p></li>
         </ul>
         <div class="quad span-6 start-7">
           <figure class="ph"><img srcset="img/under-house-w400.jpg 400w, img/under-house-w800.jpg 800w, img/under-house-w1200.jpg 1200w, img/under-house.jpg 1600w" sizes="(max-width: 639px) 50vw, (max-width: 1023px) 25vw, 302px" width="1600" height="1200" src="img/under-house.jpg" alt="Plastic waste caught under a wooden house built over a canal" loading="lazy" data-source="client" data-subject="trash under a canal house"></figure>
@@ -177,15 +180,15 @@
     <div class="wrap grid grid--top">
       <div class="span-6">
         <div class="section-head">
-          <h2 id="cost-h">Bangkok pays <span data-m-count="1400">7</span> billion baht a year for waste. <span class="muted">Fees cover about <span data-m-count="1400">7</span>% of it.</span></h2>
+          <h2 id="cost-h">Bangkok pays <span data-m-count="1400">7</span> billion baht a year for waste. <span class="muted">Fees cover about <span data-m-count="1400">7</span>% of it.</span><sup><a class="fn" href="#s5" aria-label="Source 5">5</a></sup></h2>
         </div>
         <ul class="rows">
-          <li><span class="rows__name">Household fees collected</span><span class="rows__value"><span data-m-count="1400">500</span> million baht a year</span></li>
-          <li><span class="rows__name">Fee from October 2025</span><span class="rows__value"><span data-m-count="1000">60</span> baht a month, <span data-m-count="1000">20</span> if sorted</span></li>
-          <li><span class="rows__name">Trash at pump stations</span><span class="rows__value">About <span data-m-count="1200">20</span> tonnes a day</span></li>
-          <li><span class="rows__name">Lifted out of Bangkok canals</span><span class="rows__value"><span data-m-count="1800">387,261</span> tonnes in five years</span></li>
+          <li><span class="rows__name">Household fees collected</span><span class="rows__value"><span data-m-count="1400">500</span> million baht a year<sup><a class="fn" href="#s5" aria-label="Source 5">5</a></sup></span></li>
+          <li><span class="rows__name">Fee from October 2025</span><span class="rows__value"><span data-m-count="1000">60</span> baht a month, <span data-m-count="1000">20</span> if sorted<sup><a class="fn" href="#s6" aria-label="Source 6">6</a></sup></span></li>
+          <li><span class="rows__name">Trash at pump stations</span><span class="rows__value">About <span data-m-count="1200">20</span> tonnes a day<sup><a class="fn" href="#s4" aria-label="Source 4">4</a></sup></span></li>
+          <li><span class="rows__name">Lifted out of Bangkok canals</span><span class="rows__value"><span data-m-count="1800">387,261</span> tonnes in five years<sup><a class="fn" href="#s7" aria-label="Source 7">7</a></sup></span></li>
         </ul>
-        <p class="t-small muted cost-note">The rest comes from the city budget, and blocked drains flood streets sooner when it rains.<sup>4</sup><sup>6</sup><sup>7</sup></p>
+        <p class="t-small muted cost-note">The rest comes from the city budget.<sup><a class="fn" href="#s5" aria-label="Source 5">5</a></sup> Trash that blocks drains and pump stations makes streets flood sooner when it rains.<sup><a class="fn" href="#s4" aria-label="Source 4">4</a></sup></p>
       </div>
       <figure class="frame frame--photo split-photo span-6 start-7"><img srcset="img/cleanup-crew-w400.jpg 400w, img/cleanup-crew-w800.jpg 800w, img/cleanup-crew.jpg 1126w" sizes="(max-width: 1023px) 100vw, 900px" width="1126" height="804" class="frame__img" src="img/cleanup-crew.jpg" alt="Two city workers in green pull trash out of a canal with long poles from a bamboo boom" loading="lazy" data-source="client" data-subject="canal clean-up crew"></figure>
     </div>
@@ -195,7 +198,7 @@
     <div class="wrap">
       <div class="section-head">
         <h2 id="micro-h">Plastic in water breaks into microplastics. <span class="muted">Pieces under 5 mm slip through nets.</span></h2>
-        <p class="measure">A Ramkhamhaeng University study counted <span data-m-count="1400">370</span> pieces per cubic metre in Saen Saeb canal, mostly PP and PE film and fibre.<sup>8</sup> Microplastics have already turned up in Thai mackerel, <span lang="th">ปลาทู</span>.<sup>7</sup></p>
+        <p class="measure">A Ramkhamhaeng University study counted 370 pieces per cubic metre in Saen Saeb canal, mostly thin film and fibre of polypropylene and polyethylene, the plastics in bags and packaging.<sup><a class="fn" href="#s8" aria-label="Source 8">8</a></sup></p>
       </div>
       <div class="pair">
         <figure class="ph"><img srcset="img/shore-bottle-w400.jpg 400w, img/shore-bottle-w800.jpg 800w, img/shore-bottle.jpg 1184w" sizes="(max-width: 639px) 120vw, (max-width: 1279px) 50vw, 628px" width="1184" height="789" src="img/shore-bottle.jpg" alt="A plastic bottle and broken plastic pieces in mud at the water's edge" loading="lazy" data-source="client" data-subject="plastic breaking up on a bank"></figure>
@@ -213,16 +216,19 @@
           <li class="mo-pc__step">
             <h3>Guide boards steer trash to the middle</h3>
             <p>Four floats carry the frame. Two angled boards at the front funnel trash on the current into the centre channel.</p>
+            <p class="mo-pc__legend">Labels on the drawing: solar cells (<span lang="th">โซลาร์เซลล์</span>), waterproof box (<span lang="th">กล่องพลาสติกกันน้ำ</span>), floats (<span lang="th">ถังลอยน้ำ</span>), PVC pipe (<span lang="th">ท่อ PVC</span>), mesh belt (<span lang="th">ตาข่าย</span>).</p>
             <figure class="mo-pc__visual"><img srcset="img/sketch-trap-w400.jpg 400w, img/sketch-trap-w800.jpg 800w, img/sketch-trap-w1200.jpg 1200w, img/sketch-trap.jpg 1472w" sizes="(max-width: 1023px) 100vw, 628px" width="1472" height="1056" loading="lazy" src="img/sketch-trap.jpg" alt="Pencil drawing of TRAP: four floats, angled guide boards, a mesh belt between PVC pipes and a solar roof" data-source="client" data-subject="TRAP design drawing"></figure>
           </li>
           <li class="mo-pc__step">
             <h3>A mesh belt lifts the trash out</h3>
             <p>A motor turns the rollers, and the mesh belt climbs out of the water with bags and bottles on it.</p>
+            <p class="mo-pc__legend">Labels on the drawing: motor mount (<span lang="th">ที่ครอบมอเตอร์</span>), paddle blades (<span lang="th">ใบพัด</span>).</p>
             <figure class="mo-pc__visual"><img srcset="img/sketch-roller-w400.jpg 400w, img/sketch-roller-w800.jpg 800w, img/sketch-roller-w1200.jpg 1200w, img/sketch-roller.jpg 1472w" sizes="(max-width: 1023px) 100vw, 628px" width="1472" height="1056" loading="lazy" src="img/sketch-roller.jpg" alt="Pencil drawing of the belt roller with its paddle blades and motor mount" data-source="client" data-subject="TRAP belt roller drawing"></figure>
           </li>
           <li class="mo-pc__step">
             <h3>A sealed box stores the trash</h3>
             <p>A hinged lid pushes the catch into a waterproof box under the solar roof. The electronics sit on their own shelf.</p>
+            <p class="mo-pc__legend">Labels on the drawing: lid that pushes the trash out (<span lang="th">ฝาเพื่อดันขยะออก</span>), control box (<span lang="th">ตู้คอนโทรล</span>).</p>
             <figure class="mo-pc__visual"><img srcset="img/sketch-control-w400.jpg 400w, img/sketch-control-w800.jpg 800w, img/sketch-control-w1200.jpg 1200w, img/sketch-control.jpg 1472w" sizes="(max-width: 1023px) 100vw, 628px" width="1472" height="1056" loading="lazy" src="img/sketch-control.jpg" alt="Pencil drawing of the hinged lid and the control box holding ESP32, Pi, a 24 V battery, breaker, charge controller, driver and motor" data-source="client" data-subject="TRAP lid and control box drawing"></figure>
           </li>
         </ol>
@@ -244,7 +250,14 @@
           <li><span class="rows__name">Belt drive</span><span class="rows__value">DC motor with driver</span></li>
           <li><span class="rows__name">Protection</span><span class="rows__value">Breaker</span></li>
         </ul>
-        <p class="t-small muted">Tests run on four small solar cells. The belt catches bags and bottles; a fine microplastic filter is still in design.</p>
+        <div class="status">
+          <h3>Prototype status</h3>
+          <ul class="rows rows--spec">
+            <li><span class="rows__name">Works in tests</span><span class="rows__value">The belt catches bags and bottles</span></li>
+            <li><span class="rows__name">Test power</span><span class="rows__value">Four small solar cells</span></li>
+            <li><span class="rows__name">Not built yet</span><span class="rows__value">A fine filter for microplastics</span></li>
+          </ul>
+        </div>
       </div>
       <figure class="frame frame--photo split-photo span-6 start-7"><img srcset="img/solar-cells-w400.jpg 400w, img/solar-cells-w800.jpg 800w, img/solar-cells-w1200.jpg 1200w, img/solar-cells.jpg 1600w" sizes="(max-width: 1023px) 100vw, 900px" width="1600" height="1022" class="frame__img" src="img/solar-cells.jpg" alt="Four small solar cells with red and black leads on a desk" loading="lazy" data-source="client" data-subject="TRAP test solar cells"></figure>
     </div>
@@ -255,10 +268,10 @@
   <div class="wrap">
     <div class="closing__cta close--word">
       <div class="section-head--split">
-        <div><h2 id="close-h">See how TRAP catches canal trash</h2><p class="t-lead">A school innovation project by team Triotech. <span lang="th">ทีม Triotech</span></p></div>
-        <a class="btn btn--primary" href="#how">See how TRAP works<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        <div><h2 id="close-h">Every figure on this page has a source.</h2><p class="t-lead">A school innovation project by team Triotech. <span lang="th">ทีม Triotech</span></p></div>
+        <a class="btn btn--primary" href="#sources">Check the sources<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
-      <p class="close__word deck-word" aria-hidden="true">TRAP</p>
+      <p class="close__word deck-word deck-title" aria-hidden="true">TRAP</p>
     </div>
     <div class="closing__links">
       <div class="grid">
@@ -266,7 +279,7 @@
           <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>TRAP</a>
           <p class="footer__lede">A floating catcher for canal trash, by team Triotech.</p>
         </div>
-        <div class="span-6 start-7 footer__col">
+        <div class="span-6 start-7 footer__col" id="sources">
           <h3>Sources</h3>
           <ol class="sources">
             <li id="s1"><a href="https://www.onep.go.th/?p=1787">1. ONEP: where canal trash comes from</a></li>
@@ -284,13 +297,20 @@
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 Triotech</span>
-        <span class="credits">Photographs from the Triotech deck; drawings by Triotech</span>
+        <span class="credits">Drawings by Triotech. Photographs from the team's presentation deck; source credits pending.</span>
       </div>
     </div>
   </div>
 </footer>
 
 <script type="module" src="assets/system.js"></script>
+<!-- if the module scripts cannot load (a copy opened from disk), the phone menu still opens -->
+<script>addEventListener('load', () => {
+  const n = document.querySelector('.nav'); if (!n || n.dataset.ready) return;
+  const t = n.querySelector('.nav__toggle');
+  t?.addEventListener('click', () => { const o = !n.classList.contains('is-open'); n.classList.toggle('is-open', o); t.setAttribute('aria-expanded', String(o)); });
+  n.addEventListener('click', e => { if (e.target.closest('a[href]')) { n.classList.remove('is-open'); t?.setAttribute('aria-expanded', 'false'); } });
+});</script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
 </body>

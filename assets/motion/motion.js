@@ -124,7 +124,8 @@ const fontsIn = () => Promise.race([document.fonts?.ready ?? Promise.resolve(), 
 function counts() {
   const els = [...document.querySelectorAll('[data-m-count]')].filter(el => !el.__mCount);
   if (!els.length || reduced() || shot()) return;
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.__mCount?.hit(); }), { threshold: 0.6 });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.__mCount?.hit(); }), { threshold: 0.35 });
+  const near = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; near.unobserve(e.target); e.target.__mCount?.arm(); ro.observe(e.target); io.observe(e.target); }), { rootMargin: '160px 0px' });
   const ro = new ResizeObserver(es => es.forEach(e => e.target.__mCount?.arm()));
   const items = [];
   els.forEach(el => {
@@ -141,7 +142,11 @@ function counts() {
     span.style.display = 'inline-block';
     span.style.textAlign = 'right';
     span.textContent = p.raw;
-    after.replaceWith(span);
+    span.setAttribute('aria-hidden', 'true');
+    const said = document.createElement('span');
+    said.className = 'sr-only';
+    said.textContent = p.raw;
+    after.replaceWith(span, said);
     const ms = +el.dataset.mCount || 1200;
     let state = 'wait', timer = 0;          // wait (own text) -> armed (0, width held) -> run -> done
     const stop = () => { clearTimeout(timer); io.unobserve(el); ro.unobserve(el); };
@@ -190,7 +195,7 @@ function counts() {
     items.push(el);
   });
   // measured only once the fonts are in; the resize observer measures again when a hidden stat shows
-  fontsIn().then(() => items.forEach(el => { el.__mCount.arm(); ro.observe(el); io.observe(el); }));
+  fontsIn().then(() => items.forEach(el => near.observe(el)));
   // a printed page never scrolls the stats into view: each prints its own number
   addEventListener('beforeprint', () => items.forEach(el => el.__mCount.show()));
 }
@@ -419,6 +424,22 @@ function reveal() {
   setTimeout(() => targets.forEach(el => { if (el.getBoundingClientRect().top < innerHeight) el.classList.add('is-in'); }), 3000);
 }
 
+/* ---------------------------------------------------------------- where am I */
+/* the nav link of the section under the middle of the screen gets aria-current="location" */
+function spy() {
+  const links = [...document.querySelectorAll('.nav__links .nav__link[href^="#"]')];
+  const map = new Map();
+  links.forEach(a => { const t = document.getElementById(a.getAttribute('href').slice(1)); if (t) map.set(t, a); });
+  if (!map.size || window.__mSpy) return;
+  window.__mSpy = true;
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    const a = map.get(e.target);
+    if (e.isIntersecting) { links.forEach(l => l.removeAttribute('aria-current')); a.setAttribute('aria-current', 'location'); }
+    else if (a.getAttribute('aria-current')) a.removeAttribute('aria-current');
+  }), { rootMargin: '-45% 0px -54% 0px' });
+  map.forEach((a, t) => io.observe(t));
+}
+
 /* ---------------------------------------------------------------- start */
 export function init() {
   if (html.dataset.motion === 'off') { html.classList.add('m-enter-done'); return; }
@@ -429,6 +450,7 @@ export function init() {
   try { counts(); } catch (e) { console.warn('motion.js: counts', e); }
   try { loops(); } catch (e) { console.warn('motion.js: loops', e); }
   try { reveal(); } catch (e) { console.warn('motion.js: reveal', e); }
+  try { spy(); } catch (e) { console.warn('motion.js: spy', e); }
 }
 /** call again after the page adds markup (a tab list, a stat, a loop) */
 export const refresh = init;
