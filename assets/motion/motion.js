@@ -388,6 +388,37 @@ function enter() {
   setTimeout(finish, 2400);   // whatever stalls (a hidden tab), the hero stands after 2.4 s
 }
 
+/* ---------------------------------------------------------------- scroll arrivals */
+/* Tags what is below the fold at load, then un-tags it once as it comes into view. Anything already on
+   screen is left alone (no flash), and the pinned chapters keep their own moment. */
+function reveal() {
+  if (!('IntersectionObserver' in window)) return;
+  const vh = innerHeight;
+  const groups = [
+    ['.section-head, .closing__cta', ''],
+    ['.rows > li', ''],
+    ['.cost-note, .where-lead, .build-note', ''],
+    ['.ph, .split-photo, .frame--photo', 'rv--ph'],
+  ];
+  const seen = new Set();
+  const targets = [];
+  groups.forEach(([sel, extra]) => document.querySelectorAll(sel).forEach(el => {
+    if (seen.has(el) || el.closest('[data-moment], .hero, .nav') || el.__rv) return;
+    if (el.getBoundingClientRect().top < vh * 0.92) return;   // already in the first screen
+    seen.add(el); el.__rv = true;
+    const sibs = el.parentElement ? [...el.parentElement.children].filter(c => seen.has(c) || c === el) : [el];
+    el.style.setProperty('--rv-i', String(Math.min(sibs.indexOf(el), 4)));
+    el.classList.add('rv'); if (extra) el.classList.add(extra);
+    targets.push(el);
+  }));
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('is-in'); io.unobserve(e.target);
+  }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  targets.forEach(el => io.observe(el));
+  setTimeout(() => targets.forEach(el => { if (el.getBoundingClientRect().top < innerHeight) el.classList.add('is-in'); }), 3000);
+}
+
 /* ---------------------------------------------------------------- start */
 export function init() {
   if (html.dataset.motion === 'off') { html.classList.add('m-enter-done'); return; }
@@ -397,6 +428,7 @@ export function init() {
   try { tabs(); } catch (e) { console.warn('motion.js: tabs', e); }
   try { counts(); } catch (e) { console.warn('motion.js: counts', e); }
   try { loops(); } catch (e) { console.warn('motion.js: loops', e); }
+  try { reveal(); } catch (e) { console.warn('motion.js: reveal', e); }
 }
 /** call again after the page adds markup (a tab list, a stat, a loop) */
 export const refresh = init;
