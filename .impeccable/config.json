@@ -5,5 +5,21 @@
       "maxFindings": 5,
       "maxChars": 8000
     }
+  },
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html",
+          "th.html"
+        ],
+        "createdAt": "2026-12-04T08:32:09.369Z",
+        "reason": "Claude: borderless .rows divider lists inset by design; rendered scans at 1440 and 390 report no cramped padding"
+      }
+    ]
   }
 }

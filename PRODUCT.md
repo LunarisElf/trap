@@ -19,7 +19,7 @@ A canal-scale, solar-powered catcher that guides trash on the current to a mesh 
 Opened from a link or in a browser during judging, on desktop or phone. Currently a single static page (`index.html`, `assets/`, `img/`) intended for GitHub Pages.
 
 ## Capabilities and Constraints
-- Must ship in both Thai and English. Only English copy exists today, with Thai terms inline (คลอง, ปลาทู). A Thai version and a way to switch are required and not yet built. Thai text must render properly.
+- Must ship in both Thai and English. `th.html` is the Thai version, built from `index.html` by `tools/build-th.py`, with a ไทย / EN switch in the nav. Its translation is a draft the team has not yet checked. Thai text must render properly.
 - Photographs come from the team's deck and need source credits before wide sharing. Do not invent credits. Drawings are by Triotech.
 - Current stack is static HTML/CSS/JS with no build step. Whether to keep that is not decided.
 - Open decisions: contact or call to action, team member names, deployment target beyond GitHub Pages.
