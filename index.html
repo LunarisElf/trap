@@ -50,6 +50,17 @@
     background: linear-gradient(180deg, #f2f2f0 0%, #bdbdbb 55%, #6e6e6c 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .hero--photo h1.deck-title { font-size: clamp(40px, 4.4vw, 64px); }
   .close__word.deck-word { font-family: "Montserrat", var(--font-display); font-weight: 800; letter-spacing: .14em; color: var(--ink); line-height: 1; padding-top: .08em; }
+  /* the close and the footer share one screen only when they fit: on a short screen (a laptop, a tablet in
+     landscape) the close keeps its own height and the footer grows, so the TRAP word never lies over the links */
+  @media (min-width: 1280px) {
+    main > .section:not(.hero) { height: auto; min-height: calc(var(--h, 1) * 100vh); min-height: calc(var(--h, 1) * 100svh); display: flex; flex-direction: column; }
+    main > .section:not(.hero) > .wrap { flex: 1 0 auto; height: auto; }
+  }
+  @media (min-width: 640px) {
+    footer.closing { height: auto; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+    footer.closing > .wrap { flex: 1 0 auto; height: auto; grid-template-rows: 1fr auto; }
+    footer.closing .closing__cta { min-height: auto; }
+  }
   [lang="th"] { font-family: "IBM Plex Sans Thai", var(--font-text); letter-spacing: 0; text-transform: none; }
   sup { font-size: 13px; color: var(--muted); padding-left: 2px; }
   .ph { margin: 0; border-radius: var(--r-lg); overflow: hidden; }
