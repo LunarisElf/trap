@@ -36,14 +36,13 @@ export default function (root, opts, lib) {
   const hold = 1;
   root.style.setProperty('--mo-hold', String(hold));
   // each step's lines in a span of their own, so a closed step can collapse to nothing (moment.css)
-  steps.forEach(s => {
-    const p = s.querySelector('p');
-    if (!p || p.querySelector('.mo-pc__p-in')) return;
+  steps.forEach(s => s.querySelectorAll(':scope > p').forEach(p => {
+    if (p.querySelector('.mo-pc__p-in')) return;
     const w = document.createElement('span');
     w.className = 'mo-pc__p-in';
     while (p.firstChild) w.append(p.firstChild);
     p.append(w);
-  });
+  }));
   const grid = root.querySelector('.mo-pc__grid');
   let live = false, scrubber = null, k = -1;
   const wide = () => matchMedia('(min-width: 1024px)').matches;

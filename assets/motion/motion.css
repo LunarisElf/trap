@@ -338,13 +338,14 @@ a, button, summary, label, input, select, textarea, [role="button"], [tabindex] 
     transition-delay: calc(var(--rv-i, 0) * 70ms); }
   html:not([data-motion="off"]) .rv.is-in { opacity: 1; transform: none; }
 
-  /* photographs: a wipe up from the bottom edge, the picture settling from 1.06 to 1 inside the mask */
-  html:not([data-motion="off"]) .rv--ph:not(.is-in) { opacity: 1; transform: none; clip-path: inset(100% 0 0 0 round var(--r-lg, 12px)); }
-  html:not([data-motion="off"]) .rv--ph { transition: clip-path 900ms var(--rv-ease); transition-delay: calc(var(--rv-i, 0) * 90ms); }
-  html:not([data-motion="off"]) .rv--ph.is-in { clip-path: inset(0 0 0 0 round var(--r-lg, 12px)); }
-  html:not([data-motion="off"]) .rv--ph :is(img, video) { transition: transform 1100ms var(--rv-ease); transition-delay: calc(var(--rv-i, 0) * 90ms); }
-  html:not([data-motion="off"]) .rv--ph:not(.is-in) :is(img, video) { transform: scale(1.06); }
-  html:not([data-motion="off"]) .rv--ph.is-in :is(img, video) { transform: none; }
+  /* photographs: a wipe up from the bottom edge, the picture settling from 1.06 to 1 inside the mask.
+     The clip sits on the picture, not the frame: a fully clipped frame never reports itself in view. */
+  html:not([data-motion="off"]) .rv--ph:not(.is-in) { opacity: 1; transform: none; }
+  html:not([data-motion="off"]) .rv--ph { transition: none; }
+  html:not([data-motion="off"]) .rv--ph :is(img, video) { transition: clip-path 900ms var(--rv-ease), transform 1100ms var(--rv-ease);
+    transition-delay: calc(var(--rv-i, 0) * 90ms); }
+  html:not([data-motion="off"]) .rv--ph:not(.is-in) :is(img, video) { clip-path: inset(100% 0 0 0); transform: scale(1.06); }
+  html:not([data-motion="off"]) .rv--ph.is-in :is(img, video) { clip-path: inset(0 0 0 0); transform: none; }
 }
 /* reduced motion: the same order, a plain fade, no travel */
 @media (prefers-reduced-motion: reduce) {
